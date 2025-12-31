@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Proposal 💍</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (IMPORTANT for heart icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow love-nav">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="fa-solid fa-heart"></i> My Valentine
+        </a>
+
+        <div class="nav-links">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="moments.html">Moments</a>
+            <a class="nav-link" href="valentine.html">Valentine</a>
+            <a class="nav-link" href="proposal.html">Proposal</a>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- SPACE FOR FIXED NAV -->
+    <div style="height:80px"></div>
+
+    <!-- PROPOSAL SECTION -->
+    <section class="container text-center my-5">
+        <h1 class="fw-bold animate-title">Will You Be Mine Forever? 💍</h1>
+
+        <p class="mt-3 text-muted">
+            Tum meri zindagi ka sab se khoobsurat hissa ho ❤️
+        </p>
+
+        <div class="mt-5">
+            <button class="love-btn me-3" onclick="yesLove()">YES ❤️</button>
+            <button class="love-btn" onclick="noLove()">NO 🙈</button>
+        </div>
+
+        <h3 id="response" class="mt-5"></h3>
+    </section>
+
+    <!-- NEXT PAGE BUTTON -->
+    <div class="next-page-wrapper text-center my-5">
+        <a href="index.html" class="next-love-btn swipe-next">
+            <span>See It Again</span>
+            <i class="fa-solid fa-heart"></i>
+        </a>
+    </div>
+
+    <!-- EFFECTS -->
+    <div id="hearts-container"></div>
+    <canvas id="fireworks"></canvas>
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        /* Proposal buttons */
+        function yesLove() {
+            response.innerHTML = "You just made my life complete 💖";
+        }
+
+        function noLove() {
+            response.innerHTML = "No option allowed 😌";
+        }
+
+        /* ❤️ Hearts Rain */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+            document.getElementById("hearts-container").appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        /* 🎆 Fireworks */
+        const canvas = document.getElementById("fireworks");
+        const ctx = canvas.getContext("2d");
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+
+        function fireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < 40; i++) {
+                ctx.beginPath();
+                ctx.arc(
+                    canvas.width / 2 + Math.random() * 300 - 150,
+                    canvas.height / 2 + Math.random() * 300 - 150,
+                    2,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fillStyle = `hsl(${Math.random() * 360},100%,60%)`;
+                ctx.fill();
+            }
+        }
+        setInterval(fireworks, 900);
+
+        /* 📱 Swipe to next page */
+        let startX = 0;
+        document.addEventListener("touchstart", e => {
+            startX = e.touches[0].clientX;
+        });
+
+        document.addEventListener("touchend", e => {
+            let endX = e.changedTouches[0].clientX;
+            if (startX - endX > 80) {
+                window.location.href = "index.html";
+            }
+        });
+    </script>
+<div id="love-popup">
+  <div class="popup-card">
+    <h3>❤️ I Love You Don g❤️</h3>
+    <!-- <p>Tum meri zindagi ka sab se khoobsurat ehsaas ho</p> -->
+    <button class="love-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+</body>
+</html>
